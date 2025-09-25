@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfólio de Rafael Santos - Desenvolvedor Web especializado em HTML, CSS, JavaScript e PHP." />
+  <meta property="og:title" content="Portfólio de Rafael Santos" />
+  <meta property="og:description" content="Desenvolvedor Web especializado em HTML, CSS, JavaScript e PHP." />
+  <meta property="og:type" content="website" />
+  <link rel="preload" as="image" href="foto.webp" type="image/webp">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <title>Portfólio - Rafael Santos</title>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0; padding: 0;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('1.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #f5f5f5; line-height: 1.5;
+    }
+
+    header {
+      background: rgba(0,0,0,0.85);
+      color: #eee;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    header img {
+      width: 120px; height: 120px;
+      border-radius: 50%; object-fit: cover;
+      margin-bottom: 1rem; border: 3px solid #7c3aed;
+    }
+    header h1 { margin: 0; font-weight: 700; font-size: 2.25rem; }
+
+    nav { margin-top: 0.5rem; }
+    nav a {
+      color: #c084fc; margin: 0 1rem;
+      text-decoration: none; font-weight: 600;
+      font-size: 1.1rem; transition: color 0.3s ease;
+    }
+    nav a:hover, nav a:focus {
+      text-decoration: underline;
+      color: #fff;
+      outline: 2px solid #7c3aed;
+      outline-offset: 2px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2rem auto 4rem;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 30px rgba(0,0,0,0.25);
+      color: #222;
+    }
+    h2 {
+      border-bottom: 3px solid #7c3aed;
+      padding-bottom: 0.5rem;
+      margin-top: 0;
+      font-size: 1.75rem;
+    }
+
+    #projetos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .projeto-card {
+      background: white;
+      padding: 1rem;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      outline-offset: 4px;
+    }
+    .projeto-card:hover, .projeto-card:focus-within {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+      outline: 2px solid #7c3aed;
+    }
+    .projeto-card h3 { margin-top: 0; font-size: 1.25rem; }
+    .projeto-card a {
+      color: #7c3aed; text-decoration: none; font-weight: 600;
+    }
+
+    .iframe-container {
+      position: relative; width: 100%;
+      padding-bottom: 56.25%; height: 0; overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      margin: 1rem 0; background: #fff;
+    }
+    .iframe-container iframe {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none; border-radius: 10px;
+    }
+
+    #sobre p {
+      line-height: 1.7;
+      font-size: 1.125rem;
+      margin-top: 0.8rem;
+    }
+
+    .btn-ler-mais {
+      margin-top: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      background-color: #7c3aed;
+      border: none; border-radius: 6px;
+      color: white; font-weight: 600;
+      cursor: pointer; font-size: 0.95rem;
+      transition: background-color 0.3s ease;
+    }
+    .btn-ler-mais:hover, .btn-ler-mais:focus {
+      background-color: #5a23c8;
+      outline: 2px solid #5a23c8;
+    }
+
+    .contato { margin-top: 2rem; }
+    .contato-intro {
+      font-size: 1.125rem;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    .contato-box {
+      background-color: #f9f9f9;
+      border: 1.5px solid #ddd;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .contato-lista { list-style: none; padding: 0; margin: 0; }
+    .contato-lista li { margin-bottom: 1rem; font-size: 1.05rem; color: #333; }
+    .contato-lista strong { color: #7c3aed; display: inline-block; width: 100px; }
+    .contato-lista a {
+      color: #5a23c8; text-decoration: none; font-weight: 600;
+    }
+    .contato-lista a:hover, .contato-lista a:focus {
+      text-decoration: underline; color: #3e1aa1;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 20px; right: 20px;
+      background: #222; color: white;
+      padding: 12px 15px;
+      border-radius: 50%; text-decoration: none;
+      font-weight: bold; font-size: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      display: none; z-index: 1000;
+      line-height: 1;
+    }
+    .back-to-top.show { display: block; }
+    .back-to-top:hover, .back-to-top:focus { background: #444; }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #ddd;
+      margin-top: 3rem;
+      user-select: none;
+    }
+
+    @media (max-width: 768px) {
+      #projetos { grid-template-columns: 1fr; }
+      main { margin: 1rem 1rem 3rem; padding: 1.5rem; }
+      header h1 { font-size: 1.75rem; }
+      nav a { margin: 0 0.6rem; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body id="topo">
+  <header>
+    <img src="foto.png" alt="Foto Teste">
+    <h1>O Meu Portfólio</h1>
+    <nav role="navigation" aria-label="Menu principal">
+      <a href="#sobre">Sobre Mim</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="sobre">
+      <h2>Sobre Mim</h2>
+      <p>Chamo-me Rafael Santos e sou formado no curso de Desenho e Programação de Websites Avançado. Aprofundei conhecimentos em HTML, CSS, JavaScript, WordPress.</p>
+      <p>Tenho experiência prática com Visual Studio Code, XAMPP e o painel PlayAdmin no desenvolvimento de websites dinâmicos.</p>
+      <p>Crio experiências digitais que aliam usabilidade, performance e design. Busco desafios que integrem arte, tecnologia e inovação.</p>
+    </section>
+
+    <section id="projetos">
+      <h2>Projetos</h2>
+      <div class="projeto-card">
+        <h3>
+          <a href="https://rafafilipe.github.io/Projeto-JavaScript/index.html" target="_blank">Projeto 1: JavaScript/AJAX</a>
+        </h3>
+        <div class="iframe-container">
+          <iframe src="https://rafafilipe.github.io/Projeto-JavaScript/index.html" title="Projeto 1" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+        </div>
+        <p class="descricao-curta">Desenvolvi uma aplicação interativa utilizando AJAX para comunicação assíncrona com o servidor.</p>
+        <p class="descricao-completa" hidden>A aplicação inclui busca em tempo real, carregamento dinâmico de dados e manipulação eficiente do DOM.</p>
+        <button class="btn-ler-mais" aria-expanded="false">Ler Mais</button>
+      </div>
+
+      <div class="projeto-card">
+        <h3>
+          <a href="https://rafafilipe.github.io/Pagina-/" target="_blank">Projeto 2: HTML/CSS com Bootstrap</a>
+        </h3>
+        <div class="iframe-container">
+          <iframe src="https://rafafilipe.github.io/Pagina-/" title="Projeto 2" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+        </div>
+        <p class="descricao-curta">Desenvolvimento de homepage com a biblioteca Bootstrap para layout responsivo.</p>
+        <p class="descricao-completa" hidden>Projeto focado em componentes, utilitários e boas práticas de estruturação com Bootstrap 5.</p>
+        <button class="btn-ler-mais" aria-expanded="false">Ler Mais</button>
+      </div>
+    </section>
+
+    <section id="contato" class="contato">
+      <h2>Contato</h2>
+      <p class="contato-intro">Se quiser entrar em contacto comigo, utilize as informações abaixo:</p>
+      <div class="contato-box">
+        <ul class="contato-lista">
+          <li><strong>Email:</strong> <a href="mailto:rafafilipedias23@gmail.com">rafafilipedias23@gmail.com</a></li>
+          <li><strong>Telemóvel:</strong> <a href="tel:+351913377503">+351 913 377 503</a></li>
+          <li><strong>Morada:</strong> Rua do Bairro Novo, Meãs do Campo, Montemor-o-Velho, Coimbra, Portugal</li>
+          <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/rafael-web-santos" target="_blank">www.linkedin.com/in/rafael-web-santos</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <a href="#topo" class="back-to-top" aria-label="Voltar ao topo">&#8679;</a>
+  <footer>&copy; 2025 Rafael Santos</footer>
+
+  <script>
+    document.querySelectorAll('.btn-ler-mais').forEach(button => {
+      button.addEventListener('click', () => {
+        const container = button.parentElement;
+        const completa = container.querySelector('.descricao-completa');
+        const curta = container.querySelector('.descricao-curta');
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+
+        if (expanded) {
+          completa.hidden = true;
+          curta.hidden = false;
+          button.textContent = 'Ler Mais';
+          button.setAttribute('aria-expanded', 'false');
+        } else {
+          completa.hidden = false;
+          curta.hidden = true;
+          button.textContent = 'Ler Menos';
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    const backToTopBtn = document.querySelector('.back-to-top');
+    window.addEventListener('scroll', () => {
+      backToTopBtn.classList.toggle('show', window.scrollY > 300);
+    });
+  </script>
+</body>
+</html>
